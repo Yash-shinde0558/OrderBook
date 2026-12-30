@@ -1,0 +1,11 @@
+# A throwaway PostgreSQL in a container, built by the real migrations.
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:18-alpine:///trading?TC_DAEMON=true
+    username: test
+    password: test
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+  flyway.locations: classpath:db/migration,classpath:db/testdata
+app:
+  kafka.enabled: false
+  house.enabled: false

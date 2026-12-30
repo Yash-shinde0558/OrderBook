@@ -1,0 +1,12 @@
+{
+  "name": "six-rooms-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "encode": "node encode.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "@gltf-transform/cli": "^4.5.1"
+  }
+}

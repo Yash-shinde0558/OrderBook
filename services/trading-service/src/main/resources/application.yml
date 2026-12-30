@@ -1,0 +1,48 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: trading-service
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5437/tradingdb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+  security.oauth2.resourceserver.jwt:
+    jwk-set-uri: ${JWKS_URI:http://localhost:8081/.well-known/jwks.json}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      client-id: trading-service-producer
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  kafka:
+    enabled: ${APP_KAFKA_ENABLED:true}
+  house:
+    enabled: ${HOUSE_TRADERS:false}
+
+logging:
+  level:
+    root: INFO
+    com.aghaz.orderbook: INFO
+    org.springframework.kafka: INFO
